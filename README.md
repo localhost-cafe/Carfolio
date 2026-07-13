@@ -21,11 +21,11 @@
 * **Dashboard:** Quick overview of your vehicle fleet, feed of recent service records, quick-action buttons "Add Vehicle" and "Add Record".
 
 ### In Progress (Nice-to-have)
-* [ ] Filtering records by type and displaying the "latest" (most recent) maintenance.
-* [ ] Full CRUD — editing and deleting records.
-* [ ] Uploading photos or scans of receipts/documents to records (`multer`).
-* [ ] Exporting vehicle expense reports to PDF.
-* [ ] Full-text search across records and work descriptions.
+* Filtering records by type and displaying the "latest" (most recent) maintenance.
+* Full CRUD — editing and deleting records.
+* Uploading photos or scans of receipts/documents to records (`multer`).
+* Exporting vehicle expense reports to PDF.
+* Full-text search across records and work descriptions.
 
 ---
 

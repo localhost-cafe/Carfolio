@@ -1,0 +1,9 @@
+services:
+  carfolio-db:
+    image: postgres:15.2
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: carfolio
+    ports:
+      - "5532:5432"

@@ -1,6 +1,8 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { StatusCodes } = require('http-status-codes');
 
+const { JWT_SECRET } = require('../config/env');
 const User = require('../models/user');
 const registerSchema = require('../validations/register.schema');
 const loginSchema = require('../validations/login.schema');
@@ -14,7 +16,7 @@ const register = async (req, res) => {
     console.log('value:', value);
 
     if (error) {
-      return res.status(400).json({
+      return res.status(StatusCodes.BAD_REQUEST).json({
         error: error.details[0].message
       });
     }
@@ -23,7 +25,7 @@ const register = async (req, res) => {
 
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
-      return res.status(409).json({
+      return res.status(StatusCodes.CONFLICT).json({
         error: 'Email already registered'
       });
     }
@@ -37,7 +39,7 @@ const register = async (req, res) => {
       password: hashedPassword
     });
 
-    res.status(201).json({
+    res.status(StatusCodes.CREATED).json({
       message: 'User registered successfully',
       user: {
         id: user.id,
@@ -48,7 +50,7 @@ const register = async (req, res) => {
 
   } catch (error) {
     console.error('Registration error:', error);
-    res.status(500).json({
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       error: 'Server error during registration'
     });
   }
@@ -59,7 +61,7 @@ const login = async (req, res) => {
     const { error, value } = loginSchema.validate(req.body);
 
     if (error) {
-      return res.status(400).json({
+      return res.status(StatusCodes.BAD_REQUEST).json({
         error: error.details[0].message
       });
     }
@@ -68,21 +70,21 @@ const login = async (req, res) => {
 
     const user = await User.findOne({ where: { email } });
     if (!user) {
-      return res.status(401).json({
+      return res.status(StatusCodes.UNAUTHORIZED).json({
         error: 'Invalid credentials'
       });
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
-      return res.status(401).json({
+      return res.status(StatusCodes.UNAUTHORIZED).json({
         error: 'Invalid credentials'
       });
     }
 
     const token = jwt.sign(
       { userId: user.id, email: user.email },
-      process.env.JWT_SECRET,
+      JWT_SECRET,
       { expiresIn: '24h' }
     );
 
@@ -98,7 +100,7 @@ const login = async (req, res) => {
 
   } catch (error) {
     console.error('Login error:', error);
-    res.status(500).json({
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       error: 'Server error during login'
     });
   }
